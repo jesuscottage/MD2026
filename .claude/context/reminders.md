@@ -13,11 +13,13 @@ Aplicar metodologia **KDD** con un algoritmo **supervisado** (clasificacion) y u
 
 ## Estado actual
 
-- **Fase activa**: Fases 1-2 (Identificacion del universo y seleccion de datos) — en progreso
+- **Fases 1-2**: COMPLETADAS (identificacion + seleccion)
+- **Fase activa**: Fase 3 (Pre-procesamiento y limpieza) — siguiente a ejecutar
 - **Plan maestro**: **`PLAN-MAESTRO.md` en la raiz del repositorio** — consultar SIEMPRE al inicio
-- **Decisiones tomadas**: Nuevo Leon (19), etiqueta `est_socio`, hipotesis definida, atributos candidatos
+- **Decisiones tomadas**: Nuevo Leon (19), etiqueta `est_socio`, 5 atributos confirmados, 3,767 registros
 - **Decisiones pendientes**: algoritmo supervisado, algoritmo no supervisado
-- **Siguiente paso**: generar notebook de exploracion con matriz de correlacion y confirmar atributos
+- **Dataset de trabajo**: `data/processed/viviendas_nuevo_leon.csv`
+- **Entregables**: se escriben como .md en `docs/entregables/`, se renderizan a PDF al final
 
 ## Dataset
 

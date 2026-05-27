@@ -68,7 +68,7 @@ inicio de cada sesion para conocer el estado actual.
 
 | Fase | Estado |
 |------|--------|
-| 1-2. Identificacion y seleccion | En progreso |
+| 1-2. Identificacion y seleccion | **Completado** |
 | 3. Pre-procesamiento | Pendiente |
 | 4. Transformacion | Pendiente |
 | 5. Modelo supervisado | Pendiente |

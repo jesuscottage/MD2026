@@ -21,7 +21,7 @@ y seleccion       y limpieza                        (clasificacion)  (clustering
 
 | # | Fase | Subplan | Estado |
 |---|------|---------|--------|
-| 1-2 | Identificacion del universo y seleccion de datos | `docs/plans/01-identificacion-y-seleccion.md` | **En progreso** |
+| 1-2 | Identificacion del universo y seleccion de datos | `docs/plans/01-identificacion-y-seleccion.md` | **Completado** |
 | 3 | Pre-procesamiento y limpieza | `docs/plans/02-preprocesamiento.md` | Pendiente |
 | 4 | Transformacion (particionamiento) | `docs/plans/03-transformacion.md` | Pendiente |
 | 5 | Modelo supervisado (clasificacion) | `docs/plans/04-supervisado.md` | Pendiente |
@@ -34,19 +34,17 @@ y seleccion       y limpieza                        (clasificacion)  (clustering
 
 **Objetivo**: Definir el alcance completo de los datos con los que se trabajara.
 
-**Decisiones clave**:
-- Entidad federativa (filtro por `ubica_geo`)
-- Variable etiqueta categorica para el supervisado
-- Hipotesis del analisis
-- Subconjunto de atributos (<= 5)
-- Tamano de muestra (total vs subconjunto)
+**Decisiones tomadas**: Nuevo Leon (19), etiqueta `est_socio`, 5 atributos confirmados
+con matriz de correlacion, total de 3,767 registros (sin submuestreo).
 
-**Artefactos**:
-- Notebook: `notebooks/exploracion/01-identificacion-y-seleccion.ipynb`
-- Dataset filtrado: `data/processed/viviendas_estado.csv`
-- Matriz de correlacion en `results/figures/`
+**Artefactos generados**:
+- Dataset filtrado: `data/processed/viviendas_nuevo_leon.csv` (3,767 x 8)
+- Figuras: `results/figures/01-*.png`, `02-*.png`, `03-*.png`
+- Entregables: `docs/entregables/01-identificacion-universo.md`, `02-seleccion-datos.md`
 
-**Subplan**: `docs/plans/01-identificacion-y-seleccion.md` (se crea al iniciar esta fase)
+**Subplan**: `docs/plans/01-identificacion-y-seleccion.md`
+
+**Siguiente fase**: Fase 3 (Pre-procesamiento y limpieza)
 
 ---
 
@@ -156,7 +154,9 @@ y seleccion       y limpieza                        (clasificacion)  (clustering
 | D1 | Entidad federativa | **Nuevo Leon (19)** | 2026-05-26 | 3,767 registros, buena diversidad en los 4 estratos socioeconomicos (10%/57%/20%/14%), contrastes urbano-rurales. Se descarto Veracruz por desbalance severo (85% en estratos bajo y medio bajo, solo 2.8% alto). |
 | D2 | Variable etiqueta (supervisado) | **`est_socio`** (estrato socioeconomico, 4 clases) | 2026-05-26 | 4 clases con distribucion razonable. Permite pregunta: "Se puede predecir el estrato socioeconomico a partir de las caracteristicas fisicas de la vivienda?" |
 | D3 | Hipotesis | Ver texto completo abajo | 2026-05-26 | Cubre tanto supervisado (prediccion) como no supervisado (agrupacion natural) |
-| D4 | Atributos candidatos (max 5) | `mat_pisos`, `num_cuarto`, `agua_ent`, `drenaje`, `focos` | 2026-05-26 | Capturan diferentes dimensiones: calidad materiales, tamano, servicios basicos, infraestructura, equipamiento. Seleccion final se confirma con matriz de correlacion. |
+| D4 | Atributos seleccionados (5) | `mat_pisos`, `num_cuarto`, `agua_ent`, `drenaje`, `focos` | 2026-05-26 | Confirmados con matriz de correlacion: |r| entre 0.32 y 0.52 con est_socio. Capturan dimensiones diferentes sin redundancia excesiva. |
+| D4b | Tamano de muestra | Total: 3,767 registros (sin submuestreo) | 2026-05-26 | Tamano manejable, no se pierde informacion, clases minoritarias se preservan. |
+| D4c | Estrategia de entregables | Escribir cada seccion como .md en `docs/entregables/`, renderizar a PDF al final | 2026-05-26 | Permite edicion incremental, versionado en git, y compilacion final en un solo paso. |
 | D5 | Algoritmo supervisado | Pendiente | — | Candidatos: Arbol de Decision, Random Forest, KNN, SVM |
 | D6 | Algoritmo no supervisado | Pendiente | — | Candidatos: K-Means, DBSCAN, Jerarquico |
 

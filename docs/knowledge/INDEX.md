@@ -23,6 +23,21 @@
 | D02 | `dataset/trabajo-previo-diego.md` | Trabajo previo de Diego | 2026-05-26 | Limpieza y modelos de regresion; que reutilizar y que no aplica |
 | M01 | `methodology/metodologia-kdd.md` | Metodologia KDD para el proyecto | 2026-05-26 | Fases, algoritmos candidatos, metricas de evaluacion |
 
+## Entregables del proyecto
+
+Los entregables se escriben como archivos `.md` en `docs/entregables/` y se renderizan
+a PDF al final del proyecto. Estado actual:
+
+| Seccion | Archivo | Estado |
+|---------|---------|--------|
+| 1. Identificacion del universo | `docs/entregables/01-identificacion-universo.md` | Completado |
+| 2. Seleccion de datos | `docs/entregables/02-seleccion-datos.md` | Completado |
+| 3. Pre-procesamiento | `docs/entregables/03-preprocesamiento.md` | Pendiente |
+| 4. Transformacion | `docs/entregables/04-transformacion.md` | Pendiente |
+| 5. Modelo supervisado | `docs/entregables/05-modelo-supervisado.md` | Pendiente |
+| 6. Modelo no supervisado | `docs/entregables/06-modelo-no-supervisado.md` | Pendiente |
+| 7. Conclusiones | `docs/entregables/07-conclusiones.md` | Pendiente |
+
 ---
 
 ## Como agregar documentos
