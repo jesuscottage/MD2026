@@ -32,5 +32,17 @@ build/
 .next/
 out/
 
+# Data files (large CSV, too big for git)
+data/raw/*.csv
+data/processed/*.csv
+data/external/*.csv
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Model files
+results/models/*.pkl
+results/models/*.joblib
+
 # Claude project memory (auto-generated, user-specific)
 .claude/projects/

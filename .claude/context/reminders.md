@@ -1,45 +1,69 @@
-# Project Context Reminders / Recordatorios de Contexto
+# Contexto del proyecto — Mineria de Datos 2026-2
 
-> Auto-loaded at session start via SessionStart hook.
-> Last updated: [UPDATE THIS DATE]
+> Auto-cargado al inicio de sesion.
+> Ultima actualizacion: 2026-05-26
 
 ---
 
-## Project structure
+## Que es este proyecto
 
-- **Root**: shared Claude config, knowledge base, plans, scripts
-- Always open Claude Code from the project root
+Proyecto final de **Mineria de Datos** (semestre 2026-2, profesor Ing. Hector Bautista Vazquez).
+Aplicar metodologia **KDD** con un algoritmo **supervisado** (clasificacion) y uno **no supervisado**
+(clustering) sobre datos de la **ENIGH 2024** del INEGI.
 
-## Rules (summary — see `.claude/rules/` for details)
+## Estado actual
 
-- **Organization** (`organizacion.md`): mandatory directory structure, all skills in `.claude/skills/`
-- **Language** (`idioma.md`): project language configurable (es/en), Spanish accents mandatory
-- **Security** (`seguridad.md`): never hardcode secrets, OWASP Top 10, validate inputs
-- **Quality** (`calidad.md`): prompt-contract before implementing, agent-review after
+- **Fase activa**: Fases 1-2 (Identificacion del universo y seleccion de datos) — en progreso
+- **Plan maestro**: **`PLAN-MAESTRO.md` en la raiz del repositorio** — consultar SIEMPRE al inicio
+- **Decisiones tomadas**: Nuevo Leon (19), etiqueta `est_socio`, hipotesis definida, atributos candidatos
+- **Decisiones pendientes**: algoritmo supervisado, algoritmo no supervisado
+- **Siguiente paso**: generar notebook de exploracion con matriz de correlacion y confirmar atributos
 
-## Knowledge base
+## Dataset
 
-- **Research & findings**: `docs/knowledge/` with index at `INDEX.md`
-  - Subcategories: competitors, market, methodology, regulations, technology
-- **Actionable plans**: `docs/plans/` with checkboxes
-- **Query**: `/consultar-conocimiento [topic]` or `/query-knowledge [topic]`
+- **Archivo**: `data/raw/viviendas.csv` (ENIGH 2024, 90,324 registros, 82 columnas)
+- **Documentacion completa**: `docs/knowledge/dataset/viviendas-enigh-2024.md`
+- **Filtro**: por `ubica_geo` (primeros 2 digitos = clave de entidad federativa)
+- **Maximo 5 atributos** para los modelos
 
-## Key skills
+## Trabajo previo reutilizable (Diego)
 
-| Skill | Trigger (es) | Trigger (en) |
-|-------|-------------|-------------|
-| Prompt contract | `/prompt-contract`, "contrato" | `/prompt-contract`, "contract" |
-| Agent review | "auto-revisión" | "review this", `/agent-review` |
-| Systematic review | `/revision-sistematica` | `/systematic-review` |
-| Gemini code review | `/revisar-codigo-gemini` | `/review-code-gemini` |
-| Gemini consultation | `/consultar-gemini` | `/ask-gemini` |
-| Knowledge query | `/consultar-conocimiento` | `/query-knowledge` |
-| Status report | `/generar-informe` | `/generate-report` |
-| Fix spelling | `/corregir-ortografia` | `/fix-spelling` |
-| Multi-agent consensus | "consenso" | "consensus", `/stochastic-multi-agent-consensus` |
-| Model debate | "debate de modelos" | "model chat", `/model-chat` |
+- `references/diego-limpieza.ipynb` — limpieza del mismo dataset
+- `references/diego-modelos.ipynb` — modelos de regresion (referencia de metodologia)
+- **Detalle**: `docs/knowledge/dataset/trabajo-previo-diego.md`
+- **Clave**: Diego hizo REGRESION. Nosotros hacemos CLASIFICACION + CLUSTERING.
 
-## MCPs
+## Estructura clave
 
-- Not installed by default. See `setup/mcp-catalog.md` for recommendations.
-- To activate: copy `.mcp.json.example` to `.mcp.json` and uncomment servers.
+```
+data/raw/          → viviendas.csv (original)
+data/processed/    → datos limpios (se generan en Fase 3)
+notebooks/         → Jupyter notebooks por fase
+results/           → graficas, modelos, metricas
+docs/knowledge/    → base de conocimiento (consultar INDEX.md)
+PLAN-MAESTRO.md    → PLAN MAESTRO (raiz) — estado, decisiones, siguiente paso
+docs/plans/        → subplanes detallados por fase
+references/        → notebooks de Diego
+```
+
+## Entregables
+
+1. PDF con desarrollo del proyecto (fases KDD)
+2. Notebook Python con evidencias
+3. Presentacion para exposicion
+
+## Skills utiles
+
+| Skill | Uso |
+|-------|-----|
+| `/consultar-conocimiento` | Consultar la base de conocimiento del proyecto |
+| `/generar-informe` | Generar informe de estado del proyecto |
+| `/prompt-contract` | Contrato antes de implementar algo complejo |
+| `/agent-review` | Revision automatica post-implementacion |
+
+## Reglas vigentes
+
+- Idioma: espanol con acentos obligatorios (`idioma.md`)
+- Organizacion: estructura de directorios obligatoria (`organizacion.md`)
+- Calidad: prompt-contract antes de implementar, agent-review despues (`calidad.md`)
+- Seguridad: no hardcodear secretos (`seguridad.md`)

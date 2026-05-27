@@ -1,47 +1,32 @@
-# Knowledge Base Index / Índice de Conocimiento
+# Indice de conocimiento — Proyecto Mineria de Datos
 
-> Last updated / Última actualización: 2026-05-26
-> Query: `/consultar-conocimiento [topic]` or `/query-knowledge [topic]`
-> The researcher agent keeps this index updated.
-
----
-
-## Categories / Categorías
-
-| Folder | Content |
-|--------|---------|
-| `competitors/` | Direct and indirect competitor analysis |
-| `market/` | TAM, segments, pricing benchmarks, trends |
-| `methodology/` | Frameworks, best practices, standards |
-| `regulations/` | GDPR, local laws, compliance |
-| `technology/` | Stack, libraries, architecture decisions |
+> Ultima actualizacion: 2026-05-26
+> Consultar: `/consultar-conocimiento [tema]`
 
 ---
 
-## Documents / Documentos
+## Categorias
 
-<!-- Add documents here as you research each topic -->
-<!-- Format: | ID | `category/filename.md` | Title | Date | Brief description | -->
-
-| ID | Path | Title | Date | Description |
-|----|------|-------|------|-------------|
-| — | — | No documents yet | — | Use the researcher agent to start building your knowledge base |
+| Carpeta | Contenido |
+|---------|-----------|
+| `dataset/` | Documentacion del dataset ENIGH 2024 y trabajo previo |
+| `methodology/` | Metodologia KDD, algoritmos, metricas |
+| `technology/` | Stack tecnico (Python, scikit-learn, etc.) |
 
 ---
 
-## How to add documents / Cómo agregar documentos
+## Documentos
 
-1. Create a file in the appropriate category folder (e.g., `docs/knowledge/technology/my-topic.md`)
-2. Add YAML frontmatter:
-   ```yaml
-   ---
-   title: Document title
-   date: YYYY-MM-DD
-   category: competitors|market|methodology|regulations|technology
-   tags: [tag1, tag2]
-   status: draft|complete|outdated
-   ---
-   ```
-3. Write the content
-4. **Update this INDEX.md** — add a row to the table above
-5. If using the researcher agent, it does steps 1-4 automatically
+| ID | Ruta | Titulo | Fecha | Descripcion |
+|----|------|--------|-------|-------------|
+| D01 | `dataset/viviendas-enigh-2024.md` | Dataset viviendas.csv — ENIGH 2024 | 2026-05-26 | 82 variables, codificacion, valores especiales, entidades federativas |
+| D02 | `dataset/trabajo-previo-diego.md` | Trabajo previo de Diego | 2026-05-26 | Limpieza y modelos de regresion; que reutilizar y que no aplica |
+| M01 | `methodology/metodologia-kdd.md` | Metodologia KDD para el proyecto | 2026-05-26 | Fases, algoritmos candidatos, metricas de evaluacion |
+
+---
+
+## Como agregar documentos
+
+1. Crear archivo en la subcarpeta correspondiente con frontmatter YAML
+2. **Actualizar este INDEX.md** con una nueva fila en la tabla
+3. Usar formato: `| ID | ruta | titulo | fecha | descripcion |`

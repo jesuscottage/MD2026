@@ -1,151 +1,131 @@
-# CLAUDE.md — Machote (Claude Code Project Template)
+# CLAUDE.md — Proyecto Final de Mineria de Datos 2026-2
 
-> Reusable template for organizing any project with Claude Code.
-> Primary language: configurable in `.claude/rules/idioma.md` (default: Spanish).
-> See `README.md` for setup instructions.
+> Materia: Mineria de Datos | Profesor: Ing. Hector Bautista Vazquez
+> Metodologia: KDD (Knowledge Discovery in Databases)
+> Dataset: ENIGH 2024 — viviendas.csv (INEGI)
+> Idioma principal: es (configurado en `.claude/rules/idioma.md`)
 
-## Project Structure
+## Objetivo del proyecto
+
+Aplicar un algoritmo **supervisado** (clasificacion) y un algoritmo **no supervisado** (clustering)
+sobre el dataset de viviendas de la ENIGH 2024 del INEGI, siguiendo la metodologia KDD,
+para hacer prediccion de casos y descubrimiento de patrones.
+
+## Entregables
+
+1. **PDF** con desarrollo del proyecto (fases KDD completas)
+2. **Notebook Python** con evidencias de ejecucion
+3. **Presentacion** para exposicion en clase
+
+## Estructura del proyecto
 
 ```
-Machote/
-├── CLAUDE.md                     # This file — project instructions for Claude
-├── README.md                     # Setup and usage instructions
-├── .gitignore                    # Ignored files
-├── .mcp.json.example             # MCP catalog (not active by default)
-├── .claude/
-│   ├── rules/                    # Shared rules
-│   │   ├── organizacion.md       # MANDATORY: directory structure
-│   │   ├── idioma.md             # Language + Spanish accents
-│   │   ├── seguridad.md          # OWASP, secrets, inputs
-│   │   └── calidad.md            # Conventions, testing, docs
-│   ├── agents/
-│   │   └── investigador.md       # Research agent
-│   ├── skills/                   # 51 skills organized by category
-│   ├── commands/
-│   │   └── commit.md             # Semantic commit + push + PR
-│   └── context/
-│       └── reminders.md          # Auto-injected at session start
-├── scripts/
-│   └── fix-spanish-ortho.sh      # Spanish orthography fix script
+Proyecto MD/
+├── CLAUDE.md                        # Este archivo — instrucciones del proyecto
+├── README.md                        # Descripcion general y guia de uso
+├── .gitignore
+├── data/
+│   ├── raw/                         # Datos originales sin modificar
+│   │   └── viviendas.csv            # Dataset ENIGH 2024 (90,324 registros, 82 columnas)
+│   ├── processed/                   # Datos limpios y transformados
+│   └── external/                    # Datos adicionales de referencia
+├── notebooks/                       # Jupyter notebooks del proyecto
+│   ├── exploracion/                 # EDA, correlaciones, seleccion de variables
+│   ├── supervisado/                 # Algoritmo supervisado (clasificacion)
+│   └── no-supervisado/              # Algoritmo no supervisado (clustering)
+├── results/                         # Resultados generados
+│   ├── figures/                     # Graficas, matrices de confusion, curvas ROC
+│   ├── models/                      # Modelos entrenados serializados
+│   └── metrics/                     # Metricas de evaluacion exportadas
+├── references/                      # Material de referencia
+│   ├── diego-limpieza.ipynb         # Notebook de limpieza del proyecto de Diego
+│   └── diego-modelos.ipynb          # Notebook de modelos del proyecto de Diego
 ├── docs/
-│   ├── knowledge/
-│   │   └── INDEX.md              # Knowledge base index (mandatory)
-│   └── plans/                    # Actionable plans with checkboxes
+│   ├── knowledge/                   # Base de conocimiento del proyecto
+│   │   ├── INDEX.md                 # Indice obligatorio
+│   │   ├── dataset/                 # Documentacion del dataset ENIGH
+│   │   ├── methodology/             # Metodologia KDD, algoritmos
+│   │   └── technology/              # Stack tecnico (Python, sklearn, etc.)
+│   ├── plans/                       # Plan maestro y sub-planes
+│   └── entregables/                 # Borradores de PDF y presentacion
+├── scripts/                         # Scripts auxiliares
+├── .claude/
+│   ├── rules/                       # Reglas compartidas
+│   ├── agents/                      # Agentes especializados
+│   ├── skills/                      # Skills disponibles
+│   ├── commands/                    # Comandos personalizados
+│   └── context/
+│       └── reminders.md             # Contexto auto-inyectado
 └── setup/
-    └── mcp-catalog.md            # Exhaustive MCP catalog (18+)
+    └── mcp-catalog.md
 ```
 
-## Rules
+## Progreso y plan maestro
 
-| Rule | File | What it defines |
-|------|------|-----------------|
-| Organization | `.claude/rules/organizacion.md` | **Mandatory** directory structure |
-| Language | `.claude/rules/idioma.md` | Language setting + Spanish accents |
-| Security | `.claude/rules/seguridad.md` | OWASP, secrets, inputs |
-| Quality | `.claude/rules/calidad.md` | Conventions, testing, docs |
+**El desarrollo completo del proyecto, decisiones tomadas y siguiente paso se documentan en
+[`PLAN-MAESTRO.md`](PLAN-MAESTRO.md) en la raiz del repositorio.** Consultarlo siempre al
+inicio de cada sesion para conocer el estado actual.
 
-## Skills (51 total)
+| Fase | Estado |
+|------|--------|
+| 1-2. Identificacion y seleccion | En progreso |
+| 3. Pre-procesamiento | Pendiente |
+| 4. Transformacion | Pendiente |
+| 5. Modelo supervisado | Pendiente |
+| 6. Modelo no supervisado | Pendiente |
+| 7. Conclusiones | Pendiente |
 
-### Development & Quality
+### Decisiones ya tomadas
 
-| Skill | Triggers (es) | Triggers (en) | Description |
-|-------|--------------|---------------|-------------|
-| `/prompt-contract` | "contrato", "prompt contract" | "contract", "prompt contract" | Structured contract before implementing |
-| `/agent-review` | "auto-revisión", "revisar esto" | "review this", "self-review", "agent review" | Sub-agents review code post-implementation |
-| `/reverse-prompt` | (auto on implementation) | (auto on implementation) | 5+ clarifying questions before implementing |
-| `/stochastic-multi-agent-consensus` | "consenso", "N agentes" | "consensus", "poll agents" | N agents analyze, aggregate by consensus |
-| `/model-chat` | "debate de modelos" | "model chat", "agent debate" | 5+ instances debate in shared room |
-| `/revisar-codigo-gemini` | "revisar código con Gemini" | "review code with Gemini" | Code review with Gemini as reviewer |
-| `/consultar-gemini` | "consultar a Gemini" | "ask Gemini" | Architecture/decision consultations with Gemini |
-| `/generar-informe` | "informe de estado" | "status report", "generate report" | Structured project status report |
-| `/corregir-ortografia` | "corregir acentos" | "fix spelling", "fix accents" | Fix accents in markdown files |
+- **Entidad**: Nuevo Leon (19) — 3,767 registros
+- **Etiqueta supervisado**: `est_socio` (estrato socioeconomico, 4 clases)
+- **Atributos candidatos**: `mat_pisos`, `num_cuarto`, `agua_ent`, `drenaje`, `focos`
+- **Hipotesis**: las caracteristicas fisicas predicen el estrato con >70% de precision;
+  las viviendas se agrupan en clusters por nivel de infraestructura
 
-### Research
+## Dataset: viviendas.csv
 
-| Skill | Triggers | Description |
-|-------|----------|-------------|
-| `/revision-sistematica` | "búsqueda sistemática", "systematic review" | 7 phases, 6 APIs, PRISMA-S methodology |
-| `/x-search` | "buscar en X/Twitter", "search X/Twitter" | Search with Grok API |
-| `/consultar-conocimiento` | "consultar conocimiento", "query knowledge" | Query docs/knowledge/ |
+- **Fuente**: ENIGH 2024 (INEGI)
+- **Registros**: 90,324 viviendas
+- **Columnas**: 82 variables
+- **Campo de filtro**: `ubica_geo` (primeros 2 digitos = clave de entidad federativa)
+- **Documentacion detallada**: `docs/knowledge/dataset/`
 
-### Design & Diagrams
+## Trabajo previo reutilizable (Diego)
 
-| Skill | Triggers | Description |
-|-------|----------|-------------|
-| `/design-website` | "diseñar sitio web", "design website" | Premium HTML mockups |
-| `/diagram-generator` | "generar diagrama", "generate diagram" | Hand-drawn style diagrams |
-| `/excalidraw-flowchart` | "flowchart", "diagrama de flujo" | Excalidraw flowcharts |
+Un companero (Diego) realizo un proyecto con el mismo dataset para otra materia.
+Su trabajo esta en `references/` y aporta:
 
-### Automation & Leads
+- **Limpieza de datos** (`diego-limpieza.ipynb`): tratamiento de nulos, conversion de tipos,
+  creacion de variable bandera para antiguedad
+- **Modelos** (`diego-modelos.ipynb`): regresion (no aplica directamente a nuestro proyecto),
+  pero la metodologia de preprocesamiento, encoding y division train/test es reutilizable
+- **Importante**: Diego hizo REGRESION (prediccion de renta). Nosotros necesitamos
+  CLASIFICACION (supervisado) y CLUSTERING (no supervisado)
 
-| Skill | Description |
-|-------|-------------|
-| `/gmail` | Gmail operations (search, read, send, reply, label, archive) |
-| `/gmail-inbox` | Multi-account Gmail inbox management |
-| `/gmail-label` | Auto-label Gmail emails |
-| `/inbox-cleaner` | Clean inbox (important vs noise) |
-| `/gmaps-leads` | B2B leads from Google Maps |
-| `/scrape-leads` | Apify scraping + iterative filter refinement |
-| `/classify-leads` | LLM-based lead classification |
-| `/casualize-names` | Convert formal names to casual versions |
-| `/instantly-campaigns` | Cold email campaigns with A/B testing |
-| `/instantly-autoreply` | Auto-generate smart replies to Instantly threads |
-| `/linkedin-response` | Respond to LinkedIn messages with human-like style |
-| `/create-proposal` | Create PandaDoc proposals + follow-up emails |
-| `/upwork-apply` | Upwork job scraping + personalized proposals |
-| `/onboarding-kickoff` | Post-kickoff automation (leads, campaigns, auto-reply) |
-| `/welcome-email` | Send welcome email sequence to new clients |
+## Stack tecnico
 
-### YouTube
+- **Python 3.x** con Jupyter Notebooks
+- **Librerias principales**: pandas, numpy, matplotlib, seaborn, scikit-learn
+- **Entorno**: Google Colab o local
 
-| Skill | Description |
-|-------|-------------|
-| `/youtube-outliers` | Detect viral videos in your niche |
-| `/youtube-tracker` | Autonomous daily competitor tracker (GitHub Actions) |
-| `/youtube-channel-analysis` | Complete channel analysis (Trends + competitors + Studio) |
-| `/video-edit` | Edit talking-head videos (VAD silence removal + 3D transitions) |
-| `/video-to-action` | Extract actionable steps from YouTube videos using Gemini |
-| `/course-slideshow` | Generate Excalidraw slideshows from course outlines |
-| `/outline-generator` | Generate structured course outlines |
-| `/thumbnail-generator` | Generate YouTube thumbnails with face-swap + style variations |
-| `/recreate-thumbnails` | Face-swap in existing YouTube thumbnails |
-| `/title-variants` | Generate title variants for YouTube videos |
-| `/internationalize-metadata` | Internationalize YouTube metadata for dubbed versions |
-| `/cross-niche-outliers` | Find viral videos in adjacent niches (TubeLab) |
-| `/pan-3d-transition` | Create 3D swivel transition effects for videos (Remotion) |
+## Reglas
 
-### Infrastructure
+| Regla | Archivo | Que define |
+|-------|---------|------------|
+| Organizacion | `.claude/rules/organizacion.md` | Estructura obligatoria |
+| Idioma | `.claude/rules/idioma.md` | Espanol + acentos |
+| Seguridad | `.claude/rules/seguridad.md` | OWASP, secretos |
+| Calidad | `.claude/rules/calidad.md` | Convenciones, testing |
 
-| Skill | Description |
-|-------|-------------|
-| `/browser-stealth` | Bot detection bypass with puppeteer-extra-plugin-stealth |
-| `/multi-agent-chrome` | Orchestrate parallel browser automation with multiple Chrome |
-| `/modal-deploy` | Deploy workflows to Modal as persistent HTTP endpoints |
-| `/add-webhook` | Create Modal webhooks for event-based execution |
-| `/local-server` | Run Claude orchestrator locally with Cloudflare tunneling |
+## Gestion del conocimiento
 
-### Miscellaneous
+- **Documentacion del dataset**: `docs/knowledge/dataset/`
+- **Metodologia**: `docs/knowledge/methodology/`
+- **Consultar**: `/consultar-conocimiento [tema]`
+- **Siempre actualizar INDEX.md** al agregar o eliminar documentos
 
-| Skill | Description |
-|-------|-------------|
-| `/algorithmic-art` | Create algorithmic art with p5.js and seeded randomness |
-| `/wework-booking` | Book WeWork slots for the next 30 days automatically |
-| `/generate-report` | Generate weather reports (Open-Meteo API) |
+## Plan maestro
 
-## Knowledge Management
-
-- **Research & findings**: `docs/knowledge/` with index at `INDEX.md`
-- **Categories**: competitors, market, methodology, regulations, technology
-- **Query**: `/consultar-conocimiento [topic]` or `/query-knowledge [topic]`
-- **Always update INDEX.md** when adding or removing documents
-
-## Plans
-
-- **Actionable plans**: `docs/plans/` with checkboxes
-- **Master plans**: `plan-maestro-*.md` with sub-plan references
-- **Track progress**: update checkboxes as tasks complete
-
-## MCPs
-
-Not installed by default. See `setup/mcp-catalog.md` for the complete catalog.
-To activate: copy `.mcp.json.example` to `.mcp.json` and uncomment servers.
+**Ver [`PLAN-MAESTRO.md`](PLAN-MAESTRO.md) en la raiz** para el plan detallado, decisiones
+tomadas, subplanes por fase, y el siguiente paso a ejecutar.
