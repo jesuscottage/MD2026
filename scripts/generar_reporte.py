@@ -17,8 +17,9 @@ from docx.oxml import OxmlElement
 BASE_DIR       = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIGURES_DIR    = os.path.join(BASE_DIR, "results", "figures")
 ENTREGABLES_DIR = os.path.join(BASE_DIR, "docs", "entregables")
-LOGO_FI        = os.path.join(ENTREGABLES_DIR, "logo_1.png")
-LOGO_UNAM      = os.path.join(ENTREGABLES_DIR, "logo_2.png")
+ASSETS_DIR     = os.path.join(BASE_DIR, "assets")
+LOGO_FI        = os.path.join(ASSETS_DIR, "logo_1.png")
+LOGO_UNAM      = os.path.join(ASSETS_DIR, "logo_2.png")
 OUT_DOCX       = os.path.join(ENTREGABLES_DIR, "reporte-final.docx")
 OUT_PDF        = os.path.join(ENTREGABLES_DIR, "reporte-final.pdf")
 
