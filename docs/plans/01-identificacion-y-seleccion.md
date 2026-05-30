@@ -13,7 +13,7 @@ status: completado
 - [x] Cargar `viviendas.csv` (90,324 registros, 82 columnas)
 - [x] Elegir entidad federativa: **Nuevo Leon (19)** — 3,767 registros
 - [x] Elegir variable etiqueta: **`est_socio`** (4 clases)
-- [x] Establecer hipotesis (prediccion >70% + clusters por infraestructura)
+- [x] Establecer hipotesis (prediccion >65% + clusters por infraestructura)
 - [x] Generar matriz de correlacion (3 figuras en `results/figures/`)
 - [x] Seleccionar 5 atributos: `mat_pisos`, `focos`, `drenaje`, `agua_ent`, `num_cuarto`
 

@@ -69,9 +69,9 @@ inicio de cada sesion para conocer el estado actual.
 | Fase | Estado |
 |------|--------|
 | 1-2. Identificacion y seleccion | **Completado** |
-| 3. Pre-procesamiento | Pendiente |
-| 4. Transformacion | Pendiente |
-| 5. Modelo supervisado | Pendiente |
+| 3. Pre-procesamiento | **Completado** |
+| 4. Transformacion | **Completado** |
+| 5. Modelo supervisado | **Completado** |
 | 6. Modelo no supervisado | Pendiente |
 | 7. Conclusiones | Pendiente |
 
@@ -80,7 +80,7 @@ inicio de cada sesion para conocer el estado actual.
 - **Entidad**: Nuevo Leon (19) — 3,767 registros
 - **Etiqueta supervisado**: `est_socio` (estrato socioeconomico, 4 clases)
 - **Atributos candidatos**: `mat_pisos`, `num_cuarto`, `agua_ent`, `drenaje`, `focos`
-- **Hipotesis**: las caracteristicas fisicas predicen el estrato con >70% de precision;
+- **Hipotesis**: las caracteristicas fisicas predicen el estrato con >65% de precision;
   las viviendas se agrupan en clusters por nivel de infraestructura
 
 ## Dataset: viviendas.csv

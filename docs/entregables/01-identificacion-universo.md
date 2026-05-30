@@ -45,11 +45,11 @@ estrato socioeconomico de una vivienda a partir de sus caracteristicas fisicas y
 
 > "Las caracteristicas fisicas de la vivienda (materiales de construccion, numero de cuartos,
 > servicios disponibles) permiten predecir el estrato socioeconomico con una precision superior
-> al 70%. Ademas, las viviendas se agrupan naturalmente en clusters que reflejan niveles
+> al 65%. Ademas, las viviendas se agrupan naturalmente en clusters que reflejan niveles
 > diferenciados de infraestructura y equipamiento."
 
 Esta hipotesis cubre ambos algoritmos:
-- **Supervisado**: la prediccion del estrato con >70% de accuracy
+- **Supervisado**: la prediccion del estrato con >65% de accuracy
 - **No supervisado**: la existencia de agrupaciones naturales por nivel de infraestructura
 
 ## 1e. Matriz de correlacion

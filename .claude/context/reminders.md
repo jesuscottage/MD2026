@@ -1,7 +1,7 @@
 # Contexto del proyecto — Mineria de Datos 2026-2
 
 > Auto-cargado al inicio de sesion.
-> Ultima actualizacion: 2026-05-26
+> Ultima actualizacion: 2026-05-29
 
 ---
 
@@ -14,12 +14,13 @@ Aplicar metodologia **KDD** con un algoritmo **supervisado** (clasificacion) y u
 ## Estado actual
 
 - **Fases 1-2**: COMPLETADAS (identificacion + seleccion)
-- **Fase activa**: Fase 3 (Pre-procesamiento y limpieza) — siguiente a ejecutar
+- **Fases 3-5**: BORRADOR (companeros hicieron primer intento, requiere correcciones criticas)
+- **Fase 6**: Pendiente (clustering)
 - **Plan maestro**: **`PLAN-MAESTRO.md` en la raiz del repositorio** — consultar SIEMPRE al inicio
 - **Decisiones tomadas**: Nuevo Leon (19), etiqueta `est_socio`, 5 atributos confirmados, 3,767 registros
-- **Decisiones pendientes**: algoritmo supervisado, algoritmo no supervisado
+- **Problema critico**: preprocesamiento discretizo variables + one-hot encoding ordinal → 54% accuracy
 - **Dataset de trabajo**: `data/processed/viviendas_nuevo_leon.csv`
-- **Entregables**: se escriben como .md en `docs/entregables/`, se renderizan a PDF al final
+- **Entregables**: .md en `docs/entregables/` (PDF al final). Notebooks de algoritmos como Google Colab
 
 ## Dataset
 
