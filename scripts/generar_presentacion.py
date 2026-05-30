@@ -354,7 +354,7 @@ def slide_03_seleccion(prs):
     """Diapositiva 3: Fases 1-2 — Identificacion y seleccion."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, BLANCO)
-    slide_header(slide, "Fases 1–2: Identificación y selección de datos")
+    slide_header(slide, "Identificación y selección de datos")
 
     # ¿Por que NL?
     add_rect(slide, Inches(0.3), Inches(1.25), Inches(6.1), Inches(2.8), GRIS_CLAR)
@@ -415,7 +415,7 @@ def slide_04_preprocesamiento(prs):
     """Diapositiva 4: Fases 3-4 — Preprocesamiento y transformacion."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, BLANCO)
-    slide_header(slide, "Fases 3–4: Preprocesamiento y transformación")
+    slide_header(slide, "Preprocesamiento y transformación")
 
     # Limpieza
     add_rect(slide, Inches(0.3), Inches(1.25), Inches(6.0), Inches(3.1), GRIS_CLAR)
@@ -466,7 +466,7 @@ def slide_05_supervisado(prs):
     """Diapositiva 5: Fase 5 — Modelo supervisado."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, BLANCO)
-    slide_header(slide, "Fase 5: Modelo supervisado — Clasificación")
+    slide_header(slide, "Modelo supervisado — Clasificación")
 
     # Decisiones clave
     add_rect(slide, Inches(0.3), Inches(1.25), Inches(5.7), Inches(3.5), GRIS_CLAR)
@@ -531,7 +531,7 @@ def slide_06_kmeans_k(prs):
     """Diapositiva 6: Fase 6 — El problema de seleccionar K."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, BLANCO)
-    slide_header(slide, "Fase 6: Clustering — El problema de seleccionar K")
+    slide_header(slide, "Clustering — El problema de seleccionar K")
 
     # Problema con K=2
     add_rect(slide, Inches(0.3), Inches(1.25), Inches(6.2), Inches(2.7), RGBColor(0xFF,0xEE,0xEE))
@@ -579,7 +579,7 @@ def slide_07_clusters(prs):
     """Diapositiva 7: Resultados del clustering — los 5 perfiles."""
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, BLANCO)
-    slide_header(slide, "Fase 6: Resultados del clustering — Cinco perfiles de infraestructura")
+    slide_header(slide, "Resultados del clustering — Cinco perfiles de infraestructura")
 
     # Tabla de perfiles
     add_pptx_table(slide,
