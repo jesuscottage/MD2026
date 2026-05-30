@@ -1,0 +1,31 @@
+{
+  "mejor_modelo": "Random Forest",
+  "accuracy": 0.6507,
+  "macro_f1": 0.5561,
+  "balanced_accuracy": 0.6321,
+  "baseline_accuracy": 0.568,
+  "mejora_sobre_baseline_pp": 8.3,
+  "rf_optimizado": {
+    "accuracy": 0.572,
+    "macro_f1": 0.5561,
+    "params": {
+      "class_weight": "balanced_subsample",
+      "max_depth": "10",
+      "max_features": "2",
+      "min_samples_leaf": "4",
+      "min_samples_split": "10",
+      "n_estimators": "300"
+    }
+  },
+  "gb_optimizado": {
+    "accuracy": 0.6507,
+    "macro_f1": 0.5484,
+    "params": {
+      "learning_rate": "0.05",
+      "max_depth": "3",
+      "min_samples_leaf": "4",
+      "min_samples_split": "10",
+      "n_estimators": "100"
+    }
+  }
+}
