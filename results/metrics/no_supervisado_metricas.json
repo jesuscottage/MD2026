@@ -1,0 +1,20 @@
+{
+  "algoritmo": "K-Means",
+  "K_final": 5,
+  "inercia": 5914.64,
+  "silueta": 0.4154,
+  "calinski_harabasz": 2031.75,
+  "ari": 0.1319,
+  "pureza": 0.6067,
+  "varianza_pca_total": 0.7109,
+  "varianza_pca_pc1": 0.4891,
+  "varianza_pca_pc2": 0.2218,
+  "tamanos_clusters": {
+    "0": 1303,
+    "1": 368,
+    "2": 1358,
+    "3": 313,
+    "4": 408
+  },
+  "hipotesis_confirmada": true
+}
